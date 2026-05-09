@@ -561,6 +561,17 @@ function main() {
 
                     console.log(`IsPublic:    ${actorData.isPublic}`);
 
+                    // Actor type — pulled from local websy-spec.yml's
+                    // `orbtop.actor_type` (single_site | multi_site | utility).
+                    // Surface "Not set" when the field is absent so it's visible
+                    // during backfill audits.
+                    const actorType = localSpec?.orbtop?.actor_type;
+                    if (actorType) {
+                        console.log(`Actor Type:  ${actorType}`);
+                    } else if (localSpec) {
+                        console.log(`Actor Type:  ⚠️  Not set (orbtop.actor_type missing from local spec)`);
+                    }
+
                     // Display maintenance status
                     if (actorData.notice && actorData.notice !== 'NONE') {
                         console.log(`\n⚠️  Maintenance: ${actorData.notice}`);
